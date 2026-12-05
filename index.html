@@ -6,7 +6,7 @@
 <title>Undangan Pernikahan Iwan & Siti Mawar Zanah</title>
 <style>
 :root{--green:#173f35;--deep:#0d2b25;--gold:#c8a85b;--cream:#fffaf0;--ink:#26352f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}[hidden]{display:none !important}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
 .cover{min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px 18px;color:#fff8e8;background:radial-gradient(circle at 50% 40%,#2d6655 0,#173f35 48%,#0d2b25 100%);position:relative;overflow:hidden}
 .cover:before,.cover:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #c8a85b88;transform:rotate(45deg);border-radius:35%;pointer-events:none}
 .cover:before{top:-150px;left:-150px}.cover:after{bottom:-150px;right:-150px}
@@ -53,7 +53,6 @@ footer strong{color:var(--gold)}
 </section>
 
 <audio id="bgMusic" loop preload="none">
-  <!-- Simpan file musik bernama musik.mp3 di folder yang sama dengan file HTML ini. -->
   <source src="musik.mp3" type="audio/mpeg">
 </audio>
 
@@ -107,7 +106,7 @@ footer strong{color:var(--gold)}
   <section class="section">
     <h2>Tanda Kasih</h2>
     <p>Doa restu Bapak/Ibu/Saudara/i merupakan hadiah terindah bagi kami. Namun apabila ingin memberikan tanda kasih, dapat melalui:</p>
-    <div class="account"><p><strong>BANK MANDIRI</strong></p><strong>1760007536459</strong><p>a.n. Iwan</p><button type="button" onclick="copyText('1760007536459')">Salin Nomor Rekening</button></div>
+    <div class="account"><p><strong>【entity-BANK MANDIRI¦canonical_name=BANK MANDIRI】</strong></p><strong>1760007536459</strong><p>a.n. Iwan</p><button type="button" onclick="copyText('1760007536459')">Salin Nomor Rekening</button></div>
     <div class="account"><p><strong>DANA</strong></p><strong>085188784418</strong><p>a.n. Iwan</p><button type="button" onclick="copyText('085188784418')">Salin Nomor DANA</button></div>
   </section>
 
@@ -122,26 +121,38 @@ footer strong{color:var(--gold)}
 <footer>Made with love • <strong>Created by Rodini</strong></footer>
 
 <script>
-// ===== PENGATURAN: ubah bagian ini sebelum undangan dibagikan =====
-const RSVP_WHATSAPP = "6285188784418"; // Ganti dengan nomor WhatsApp penerima RSVP, format 62...
-const MAPS_URL = "https://maps.app.goo.gl/tbmKPEgbbB6dPvgi6"; // Ganti dengan tautan Google Maps lokasi pesta
-// ================================================================
+const RSVP_WHATSAPP = "6285188784418";
+const MAPS_URL = "https://maps.app.goo.gl/tbmKPEgbbB6dPvgi6";
 
 const openButton = document.getElementById('openInvite');
 const audio = document.getElementById('bgMusic');
 openButton.addEventListener('click', async () => {
   const cover = document.getElementById('cover');
   const invitation = document.getElementById('invitation');
-  cover.hidden = true;
-  invitation.hidden = false;
 
-  // Geser halaman ke awal isi undangan setelah elemen ditampilkan.
+  // FIX: paksa cover hilang, jangan cuma pakai hidden karena kalah sama display:grid
+  cover.hidden = true;
+  cover.style.display = 'none';
+  cover.removeAttribute('id');
+
+  invitation.hidden = false;
+  invitation.removeAttribute('hidden');
+  invitation.style.display = 'block';
+
+  // Pastikan scroll kelepas
+  document.documentElement.style.overflow = 'auto';
+  document.body.style.overflow = 'auto';
+  window.onscroll = null;
+
+  // Scroll ke atas isi undangan setelah cover hilang
   requestAnimationFrame(() => {
-    invitation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      invitation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   });
 
-  // Audio diputar setelah interaksi langsung dari tombol Buka Undangan.
-  try { await audio.play(); } catch (e) { /* Browser dapat membatasi audio; tidak mengganggu pembukaan undangan. */ }
+  try { await audio.play(); } catch (e) {}
 });
 document.getElementById('mapsLink').href = MAPS_URL;
 document.getElementById('locationQr').src =
